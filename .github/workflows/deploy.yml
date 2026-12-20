@@ -1,0 +1,43 @@
+
+name: Deploy Website to 123HOST
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Upload Website
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Lấy source code từ GitHub
+      - name: Checkout source code
+        uses: actions/checkout@v6
+
+      # 2. Kiểm tra kết nối và upload lên hosting
+      - name: Deploy to 123HOST
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+
+          protocol: ftp
+          port: 21
+
+          local-dir: ./
+          server-dir: /public_html/
+
+          dry-run: false
+
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            **/.env
+            **/.env.*
+            **/.github/**
