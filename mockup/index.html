@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STRIDE – Sports Shoes Store | Mockup Trang chủ</title>
+  <meta name="description" content="STRIDE – Cửa hàng giày thể thao, giày bóng rổ, chạy bộ và sneaker tối giản cho nam, nữ và trẻ em.">
+  <meta property="og:title" content="STRIDE – Sports Shoes Store">
+  <meta property="og:description" content="Bước chạy tối giản. Hiệu năng tối đa. Giày thể thao chính hãng thiết kế tối giản.">
+  <meta property="og:type" content="website">
+  <meta name="robots" content="noindex, nofollow">
+
+  <!-- Google Fonts: Inter (Vietnamese subset supported) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link" data-i18n="skip">Chuyển tới nội dung chính</a>
+
+  <!-- Mockup notice ribbon (removed in Phase 3) -->
+  <div class="mockup-banner" role="note">
+    <strong>MOCKUP</strong> · <span data-i18n="mockupBanner">BẢN MOCKUP TRANG CHỦ — Dùng ảnh minh hoạ &amp; nội dung giữ chỗ [NỘI DUNG TẠM] để duyệt bố cục (Giai đoạn 2).</span>
+  </div>
+
+  <!-- Shared Header -->
+  <header class="site-header">
+    <div class="utility-bar">
+      <div class="container utility-bar__inner">
+        <span class="utility-bar__note" data-i18n="utilityNote">Miễn phí giao hàng cho đơn từ 1.500.000₫ [NỘI DUNG TẠM]</span>
+        <div class="utility-bar__links">
+          <a href="#" class="utility-bar__link" data-demo-link="orders.html" data-i18n="trackOrder">Theo dõi đơn hàng</a>
+          <span class="utility-bar__sep" aria-hidden="true">|</span>
+          <a href="#" class="utility-bar__link" data-demo-link="contact.html" data-i18n="help">Hỗ trợ</a>
+          <span class="utility-bar__sep" aria-hidden="true">|</span>
+          <a href="#" class="utility-bar__link" data-demo-link="auth.html" data-i18n="auth">Đăng nhập / Đăng ký</a>
+          <div class="lang-toggle" role="group" aria-label="Ngôn ngữ / Language">
+            <button type="button" class="lang-toggle__btn" data-lang="vi" aria-pressed="true">VI</button>
+            <button type="button" class="lang-toggle__btn" data-lang="en" aria-pressed="false">EN</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="navbar">
+      <div class="container navbar__inner">
+        <a href="index.html" class="brand-logo" aria-label="STRIDE Trang chủ">
+          STRIDE<span class="brand-logo__dot" aria-hidden="true"></span>
+        </a>
+
+        <nav class="primary-nav" aria-label="Điều hướng chính">
+          <a href="#trending" class="primary-nav__link" aria-current="page" data-i18n="navNew">Mới &amp; Nổi bật</a>
+          <a href="#categories" class="primary-nav__link" data-demo-link="shop.html?gender=men" data-i18n="navMen">Nam</a>
+          <a href="#categories" class="primary-nav__link" data-demo-link="shop.html?gender=women" data-i18n="navWomen">Nữ</a>
+          <a href="#categories" class="primary-nav__link" data-demo-link="shop.html?gender=kids" data-i18n="navKids">Trẻ em</a>
+          <a href="#collections" class="primary-nav__link" data-demo-link="collections.html" data-i18n="navCollections">Bộ sưu tập</a>
+          <a href="#trending" class="primary-nav__link primary-nav__link--sale" data-demo-link="shop.html?badge=sale" data-i18n="navSale">Sale</a>
+          <a href="#news" class="primary-nav__link" data-demo-link="news.html" data-i18n="navNews">Tin tức</a>
+        </nav>
+
+        <div class="navbar__actions">
+          <div class="search-box" role="search">
+            <label for="searchInput" class="sr-only" data-i18n="searchLabel">Tìm kiếm sản phẩm</label>
+            <svg class="search-box__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-3.5-3.5"></path>
+            </svg>
+            <input id="searchInput" type="search" class="search-box__input" autocomplete="off"
+                   placeholder="Tìm tên giày..." data-i18n-placeholder="searchPlaceholder">
+            <div id="searchDropdown" class="search-dropdown" hidden role="region" aria-label="Gợi ý tìm kiếm"></div>
+          </div>
+
+          <button type="button" id="mobileSearchBtn" class="icon-btn icon-btn--tablet-hide" aria-label="Mở tìm kiếm" data-i18n-aria="openSearch">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-3.5-3.5"></path>
+            </svg>
+          </button>
+
+          <a href="#" class="icon-btn" data-demo-link="cart.html" aria-label="Giỏ hàng" data-i18n-aria="openCart">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <path d="M6 8h12l1 12H5L6 8Z"></path>
+              <path d="M9 8V6a3 3 0 1 1 6 0v2"></path>
+            </svg>
+            <span id="cartBadge" class="cart-badge">0</span>
+          </a>
+
+          <button type="button" id="mobileMenuBtn" class="icon-btn icon-btn--mobile-only"
+                  aria-label="Mở menu điều hướng" data-i18n-aria="openMenu"
+                  aria-expanded="false" aria-controls="mobileDrawer">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop" hidden></div>
+  <aside id="mobileDrawer" class="mobile-drawer" hidden aria-label="Menu di động">
+    <div class="mobile-drawer__head">
+      <span class="brand-logo">STRIDE<span class="brand-logo__dot" aria-hidden="true"></span></span>
+      <button type="button" id="closeDrawerBtn" class="icon-btn" aria-label="Đóng menu" data-i18n-aria="closeMenu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"></path>
+        </svg>
+      </button>
+    </div>
+
+    <nav class="mobile-drawer__nav" aria-label="Menu chính di động">
+      <a href="#trending" class="mobile-drawer__link" data-i18n="navNew">Mới &amp; Nổi bật</a>
+      <a href="#categories" class="mobile-drawer__link" data-demo-link="shop.html?gender=men" data-i18n="navMen">Nam</a>
+      <a href="#categories" class="mobile-drawer__link" data-demo-link="shop.html?gender=women" data-i18n="navWomen">Nữ</a>
+      <a href="#categories" class="mobile-drawer__link" data-demo-link="shop.html?gender=kids" data-i18n="navKids">Trẻ em</a>
+      <a href="#collections" class="mobile-drawer__link" data-demo-link="collections.html" data-i18n="navCollections">Bộ sưu tập</a>
+      <a href="#trending" class="mobile-drawer__link primary-nav__link--sale" data-demo-link="shop.html?badge=sale" data-i18n="navSale">Sale</a>
+      <a href="#news" class="mobile-drawer__link" data-demo-link="news.html" data-i18n="navNews">Tin tức</a>
+    </nav>
+
+    <div class="mobile-drawer__utilities">
+      <a href="#" data-demo-link="orders.html" data-i18n="trackOrder">Theo dõi đơn hàng</a>
+      <a href="#" data-demo-link="contact.html" data-i18n="help">Hỗ trợ</a>
+      <a href="#" data-demo-link="auth.html" data-i18n="auth">Đăng nhập / Đăng ký</a>
+      <div class="lang-toggle" role="group" aria-label="Ngôn ngữ / Language">
+        <button type="button" class="lang-toggle__btn" data-lang="vi" aria-pressed="true">VI</button>
+        <button type="button" class="lang-toggle__btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main id="main-content">
+    <!-- Announcement Strip -->
+    <div class="promo-strip">
+      <span data-i18n="promoText">Ưu đãi mở bán: Giảm 10% cho đơn đầu tiên — hỗ trợ COD &amp; chuyển khoản VietQR.</span>
+      <a href="#trending" class="promo-strip__link" data-i18n="promoCta">Khám phá ngay</a>
+    </div>
+
+    <!-- Hero Banner -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__media">
+        <img class="hero__img" src="images/hero-stride.jpg"
+             alt="Vận động viên sải bước với giày thể thao STRIDE đen trắng điểm cam"
+             width="1600" height="900" fetchpriority="high">
+      </div>
+      <div class="container hero__content">
+        <p class="hero__eyebrow">
+          <span class="badge badge--sale">NEW</span>
+          <span data-i18n="heroEyebrow">BỘ SƯU TẬP MỚI · 2026 [NỘI DUNG TẠM]</span>
+        </p>
+        <h1 id="hero-title" class="hero__title" data-i18n="heroTitle">Bước chạy tối giản. Hiệu năng tối đa.</h1>
+        <p class="hero__subtitle" data-i18n="heroSubtitle">
+          Giày bóng rổ, chạy bộ và sneaker năng động được tuyển chọn cho nam, nữ và trẻ em. Thiết kế sạch, đệm êm và sẵn sàng cho mọi chuyển động. [NỘI DUNG TẠM]
+        </p>
+        <div class="hero__actions">
+          <a href="#trending" class="btn btn--primary" data-i18n="heroCtaPrimary">Mua ngay</a>
+          <a href="#collections" class="btn btn--secondary" data-demo-link="collections.html" data-i18n="heroCtaSecondary">Xem bộ sưu tập</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Collections -->
+    <section id="collections" class="section section--tight-top" aria-labelledby="collections-title">
+      <div class="container">
+        <div class="section__header">
+          <div>
+            <p class="section__eyebrow" data-i18n="colEyebrow">BỘ SƯU TẬP NỔI BẬT</p>
+            <h2 id="collections-title" class="section__title" data-i18n="colTitle">Chọn phong cách của bạn</h2>
+          </div>
+          <a href="#" class="btn btn--ghost" data-demo-link="collections.html" data-i18n="colViewAll">Xem tất cả</a>
+        </div>
+
+        <div class="collections-grid">
+          <article class="collection-card">
+            <div class="collection-card__media">
+              <img class="collection-card__img" src="images/collection-court.jpg"
+                   alt="Đôi giày bóng rổ STRIDE đặt trên ghế bê tông trong sân tập tối giản"
+                   width="800" height="600" loading="lazy">
+            </div>
+            <div class="collection-card__body">
+              <h3 class="collection-card__title" data-i18n="colCourtTitle">Court Series — Bóng rổ</h3>
+              <p class="collection-card__desc" data-i18n="colCourtDesc">Độ bám cao, khoá cổ chân ổn định cho những pha bứt tốc trên sân. [NỘI DUNG TẠM]</p>
+              <a href="#" class="btn btn--primary btn--sm collection-card__cta" data-demo-link="collections.html?series=court" data-i18n="colExplore">Khám phá bộ sưu tập</a>
+            </div>
+          </article>
+
+          <article class="collection-card">
+            <div class="collection-card__media">
+              <img class="collection-card__img" src="images/shoe-running.jpg"
+                   alt="Giày chạy bộ STRIDE Pace Aero màu đen lưới thoáng khí"
+                   width="800" height="600" loading="lazy">
+            </div>
+            <div class="collection-card__body">
+              <h3 class="collection-card__title" data-i18n="colRunTitle">Pace Series — Chạy bộ</h3>
+              <p class="collection-card__desc" data-i18n="colRunDesc">Upper lưới thoáng khí, đế foam nhẹ đàn hồi cho từng cây số. [NỘI DUNG TẠM]</p>
+              <a href="#" class="btn btn--primary btn--sm collection-card__cta" data-demo-link="collections.html?series=pace" data-i18n="colExplore">Khám phá bộ sưu tập</a>
+            </div>
+          </article>
+
+          <article class="collection-card">
+            <div class="collection-card__media">
+              <img class="collection-card__img" src="images/shoe-sneaker.jpg"
+                   alt="Giày sneaker STRIDE Clean Low trắng kem gót đen tối giản"
+                   width="800" height="600" loading="lazy">
+            </div>
+            <div class="collection-card__body">
+              <h3 class="collection-card__title" data-i18n="colStreetTitle">Clean Low — Sneaker</h3>
+              <p class="collection-card__desc" data-i18n="colStreetDesc">Phom dáng thấp tối giản, dễ phối đồ mỗi ngày từ phố đến phòng gym. [NỘI DUNG TẠM]</p>
+              <a href="#" class="btn btn--primary btn--sm collection-card__cta" data-demo-link="collections.html?series=clean" data-i18n="colExplore">Khám phá bộ sưu tập</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trending Products with Tabs -->
+    <section id="trending" class="section" aria-labelledby="trending-title">
+      <div class="container">
+        <div class="section__header">
+          <div>
+            <p class="section__eyebrow" data-i18n="trendEyebrow">SẢN PHẨM NỔI BẬT</p>
+            <h2 id="trending-title" class="section__title" data-i18n="trendTitle">Đang được yêu thích</h2>
+          </div>
+
+          <div class="tab-group" role="tablist" aria-label="Lọc nhanh sản phẩm">
+            <button type="button" class="tab-btn" role="tab" data-tab="all" aria-selected="true" data-i18n="tabAll">Tất cả</button>
+            <button type="button" class="tab-btn" role="tab" data-tab="new" aria-selected="false" data-i18n="tabNew">Mới về</button>
+            <button type="button" class="tab-btn" role="tab" data-tab="bestseller" aria-selected="false" data-i18n="tabBest">Bán chạy</button>
+            <button type="button" class="tab-btn" role="tab" data-tab="sale" aria-selected="false" data-i18n="tabSale">Giảm giá</button>
+          </div>
+        </div>
+
+        <div id="productGrid" class="product-grid" aria-live="polite">
+          <!-- Rendered by mockup/app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Shop by Category -->
+    <section id="categories" class="section section--tight-top" aria-labelledby="categories-title">
+      <div class="container">
+        <div class="section__header">
+          <div>
+            <p class="section__eyebrow" data-i18n="catEyebrow">MUA THEO DANH MỤC</p>
+            <h2 id="categories-title" class="section__title" data-i18n="catTitle">Tìm đúng đôi giày bạn cần</h2>
+          </div>
+          <a href="#" class="btn btn--ghost" data-demo-link="categories.html" data-i18n="colViewAll">Xem tất cả</a>
+        </div>
+
+        <div class="category-grid">
+          <a href="#" class="category-card" data-demo-link="shop.html?gender=men">
+            <div class="category-card__media">
+              <img class="category-card__img" src="images/shoe-running.jpg" alt="Giày Nam STRIDE" width="400" height="400" loading="lazy">
+            </div>
+            <span class="category-card__name" data-i18n="catMen">Nam</span>
+            <span class="category-card__count">18 <span data-i18n="catCountSuffix">mẫu [TẠM]</span></span>
+          </a>
+
+          <a href="#" class="category-card" data-demo-link="shop.html?gender=women">
+            <div class="category-card__media">
+              <img class="category-card__img" src="images/shoe-sneaker.jpg" alt="Giày Nữ STRIDE" width="400" height="400" loading="lazy">
+            </div>
+            <span class="category-card__name" data-i18n="catWomen">Nữ</span>
+            <span class="category-card__count">14 <span data-i18n="catCountSuffix">mẫu [TẠM]</span></span>
+          </a>
+
+          <a href="#" class="category-card" data-demo-link="shop.html?gender=kids">
+            <div class="category-card__media">
+              <img class="category-card__img" src="images/shoe-kids.jpg" alt="Giày Trẻ em STRIDE" width="400" height="400" loading="lazy">
+            </div>
+            <span class="category-card__name" data-i18n="catKids">Trẻ em</span>
+            <span class="category-card__count">10 <span data-i18n="catCountSuffix">mẫu [TẠM]</span></span>
+          </a>
+
+          <a href="#" class="category-card" data-demo-link="shop.html?category=basketball">
+            <div class="category-card__media">
+              <img class="category-card__img" src="images/shoe-basketball.jpg" alt="Giày Bóng rổ STRIDE" width="400" height="400" loading="lazy">
+            </div>
+            <span class="category-card__name" data-i18n="catBasketball">Bóng rổ</span>
+            <span class="category-card__count">12 <span data-i18n="catCountSuffix">mẫu [TẠM]</span></span>
+          </a>
+
+          <a href="#" class="category-card" data-demo-link="shop.html?category=running">
+            <div class="category-card__media">
+              <img class="category-card__img" src="images/collection-court.jpg" alt="Giày Chạy bộ STRIDE" width="400" height="400" loading="lazy">
+            </div>
+            <span class="category-card__name" data-i18n="catRunning">Chạy bộ</span>
+            <span class="category-card__count">16 <span data-i18n="catCountSuffix">mẫu [TẠM]</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brand Story Banner -->
+    <section class="brand-banner" aria-labelledby="story-title">
+      <div class="container brand-banner__inner">
+        <div>
+          <p class="brand-banner__eyebrow" data-i18n="storyEyebrow">CÂU CHUYỆN STRIDE</p>
+          <h2 id="story-title" class="brand-banner__title" data-i18n="storyTitle">Thiết kế ít hơn để chuyển động nhiều hơn.</h2>
+          <p class="brand-banner__desc" data-i18n="storyDesc">
+            STRIDE ra đời với tinh thần tối giản và kỷ luật chi tiết — tập trung vào phom chân người Việt, chất liệu thoáng nhẹ và trải nghiệm chọn size rõ ràng. [NỘI DUNG TẠM]
+          </p>
+          <a href="#" class="btn btn--inverse" data-demo-link="about.html" data-i18n="storyCta">Tìm hiểu về STRIDE</a>
+        </div>
+
+        <div class="brand-stats">
+          <div class="brand-stat">
+            <div class="brand-stat__value" data-i18n="stat1Val">40+</div>
+            <div class="brand-stat__label" data-i18n="stat1Label">Mẫu giày đa dạng [NỘI DUNG TẠM]</div>
+          </div>
+          <div class="brand-stat">
+            <div class="brand-stat__value" data-i18n="stat2Val">EU 35–46</div>
+            <div class="brand-stat__label" data-i18n="stat2Label">Đủ kích cỡ nam, nữ, trẻ em</div>
+          </div>
+          <div class="brand-stat">
+            <div class="brand-stat__value" data-i18n="stat3Val">30 ngày</div>
+            <div class="brand-stat__label" data-i18n="stat3Label">Đổi size dễ dàng [NỘI DUNG TẠM]</div>
+          </div>
+          <div class="brand-stat">
+            <div class="brand-stat__value" data-i18n="stat4Val">24/7</div>
+            <div class="brand-stat__label" data-i18n="stat4Label">Hỗ trợ chọn size &amp; đơn hàng [TẠM]</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Latest News / Guides -->
+    <section id="news" class="section" aria-labelledby="news-title">
+      <div class="container">
+        <div class="section__header">
+          <div>
+            <p class="section__eyebrow" data-i18n="newsEyebrow">TIN TỨC &amp; CẨM NANG</p>
+            <h2 id="news-title" class="section__title" data-i18n="newsTitle">Mới nhất từ STRIDE</h2>
+          </div>
+          <a href="#" class="btn btn--ghost" data-demo-link="news.html" data-i18n="colViewAll">Xem tất cả</a>
+        </div>
+
+        <div class="news-grid">
+          <article class="news-card">
+            <div class="news-card__media">
+              <img class="news-card__img" src="images/collection-court.jpg" alt="Giày bóng rổ trên sân tập" width="640" height="400" loading="lazy">
+            </div>
+            <time class="news-card__date" datetime="2026-12-20" data-i18n="news1Date">20/12/2026 [NỘI DUNG TẠM]</time>
+            <h3 class="news-card__title" data-i18n="news1Title">Cách chọn giày bóng rổ theo vị trí thi đấu và mặt sân</h3>
+            <p class="news-card__excerpt" data-i18n="news1Excerpt">Mẹo chọn độ bám, đệm gót và cổ giày phù hợp khi chơi sân trong nhà hoặc ngoài trời.</p>
+            <a href="#" class="news-card__link" data-demo-link="news-detail.html" data-i18n="newsReadMore">Đọc thêm</a>
+          </article>
+
+          <article class="news-card">
+            <div class="news-card__media">
+              <img class="news-card__img" src="images/shoe-running.jpg" alt="Hướng dẫn đo chân chọn size giày chạy bộ" width="640" height="400" loading="lazy">
+            </div>
+            <time class="news-card__date" datetime="2026-12-16" data-i18n="news2Date">16/12/2026 [NỘI DUNG TẠM]</time>
+            <h3 class="news-card__title" data-i18n="news2Title">5 bước đo bàn chân tại nhà để chọn đúng size EU</h3>
+            <p class="news-card__excerpt" data-i18n="news2Excerpt">Tránh bị chật mũi hoặc tuột gót khi đặt giày online chỉ với một tờ giấy và thước kẻ.</p>
+            <a href="#" class="news-card__link" data-demo-link="news-detail.html" data-i18n="newsReadMore">Đọc thêm</a>
+          </article>
+
+          <article class="news-card">
+            <div class="news-card__media">
+              <img class="news-card__img" src="images/shoe-sneaker.jpg" alt="Bảo quản giày sneaker trắng tối giản" width="640" height="400" loading="lazy">
+            </div>
+            <time class="news-card__date" datetime="2026-12-11" data-i18n="news3Date">11/12/2026 [NỘI DUNG TẠM]</time>
+            <h3 class="news-card__title" data-i18n="news3Title">Vệ sinh và bảo quản sneaker trắng luôn sắc nét</h3>
+            <p class="news-card__excerpt" data-i18n="news3Excerpt">Hướng dẫn ngắn gọn giúp giữ lớp da và lưới giày sạch bền qua nhiều mùa.</p>
+            <a href="#" class="news-card__link" data-demo-link="news-detail.html" data-i18n="newsReadMore">Đọc thêm</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter" aria-labelledby="newsletter-title">
+      <div class="container newsletter__inner">
+        <div class="newsletter__copy">
+          <h2 id="newsletter-title" class="section__title" data-i18n="nlTitle">Nhận thông báo bộ sưu tập mới</h2>
+          <p class="newsletter__desc" data-i18n="nlDesc">Đăng ký email để nhận tin mở bán sớm và ưu đãi thành viên STRIDE. [NỘI DUNG TẠM]</p>
+        </div>
+
+        <form id="newsletterForm" class="newsletter__form" novalidate>
+          <label for="newsletterEmail" data-i18n="nlLabel">Địa chỉ email</label>
+          <div class="newsletter__row">
+            <input id="newsletterEmail" name="email" type="email" class="form-input"
+                   autocomplete="email" aria-describedby="newsletterFeedback"
+                   placeholder="ten-cua-ban@email.com" data-i18n-placeholder="nlPlaceholder">
+            <button type="submit" class="btn btn--primary" data-i18n="nlSubmit">Đăng ký</button>
+          </div>
+          <p id="newsletterFeedback" class="form-feedback" role="alert" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 class="footer-col__heading" data-i18n="ftShop">Mua sắm</h3>
+          <ul class="footer-col__list">
+            <li><a href="#" class="footer-col__link" data-demo-link="shop.html" data-i18n="ftAllProducts">Tất cả sản phẩm</a></li>
+            <li><a href="#" class="footer-col__link" data-demo-link="categories.html" data-i18n="ftCategories">Danh mục</a></li>
+            <li><a href="#" class="footer-col__link" data-demo-link="collections.html" data-i18n="ftCollections">Bộ sưu tập</a></li>
+            <li><a href="#" class="footer-col__link" data-demo-link="shop.html?badge=sale" data-i18n="ftSale">Khuyến mãi / Sale</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__heading" data-i18n="ftSupport">Hỗ trợ khách hàng</h3>
+          <ul class="footer-col__list">
+            <li><a href="#" class="footer-col__link" data-demo-link="product.html" data-i18n="ftSizeGuide">Hướng dẫn chọn size</a></li>
+            <li><a href="#" class="footer-col__link" data-demo-link="contact.html" data-i18n="ftShipping">Giao hàng &amp; Đổi trả</a></li>
+            <li><a href="#" class="footer-col__link" data-demo-link="orders.html" data-i18n="ftOrders">Tra cứu đơn hàng</a></li>
+            <li><a href="#" class="footer-col__link" data-demo-link="contact.html" data-i18n="ftContact">Liên hệ cửa hàng</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__heading" data-i18n="ftAbout">Về STRIDE</h3>
+          <ul class="footer-col__list">
+            <li><a href="#" class="footer-col__link" data-demo-link="about.html" data-i18n="ftAboutUs">Giới thiệu</a></li>
+            <li><a href="#" class="footer-col__link" data-demo-link="news.html" data-i18n="ftNews">Tin tức / Blog</a></li>
+            <li><a href="#" class="footer-col__link" data-demo-link="auth.html" data-i18n="ftAuth">Tài khoản khách hàng</a></li>
+            <li><a href="#" class="footer-col__link" data-demo-link="admin/index.html" data-i18n="ftAdmin">Quản trị (Admin demo)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__heading" data-i18n="ftConnect">Liên hệ &amp; Thanh toán</h3>
+          <ul class="footer-col__list">
+            <li><span class="footer-col__link" data-i18n="ftAddress">Địa chỉ: [NỘI DUNG TẠM]</span></li>
+            <li><span class="footer-col__link" data-i18n="ftHotline">Hotline: [NỘI DUNG TẠM]</span></li>
+            <li><span class="footer-col__link" data-i18n="ftEmail">Email: [NỘI DUNG TẠM]</span></li>
+            <li><span class="footer-col__link" data-i18n="ftPay">Thanh toán: COD · VietQR [TẠM]</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p data-i18n="ftCopyright">© 2026 STRIDE – Sports Shoes Store. Mọi quyền được bảo lưu.</p>
+        <div class="footer-bottom__links">
+          <a href="#" class="footer-col__link" data-demo-link="privacy" data-i18n="ftPrivacy">Chính sách bảo mật</a>
+          <a href="#" class="footer-col__link" data-demo-link="terms" data-i18n="ftTerms">Điều khoản sử dụng</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
