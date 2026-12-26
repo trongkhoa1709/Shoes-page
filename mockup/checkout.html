@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STRIDE — Thanh toán (Mockup)</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="checkout">
+  <div id="siteHeaderSlot"></div>
+
+  <main id="main-content">
+    <section class="page-head">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html" data-page-i18n="home">Trang chủ</a> / <a href="cart.html" data-page-i18n="cart">Giỏ hàng</a> / <span aria-current="page" data-page-i18n="title">Thanh toán</span>
+        </nav>
+        <h1 class="page-title" data-page-i18n="title">Thanh toán</h1>
+      </div>
+    </section>
+
+    <section class="container">
+      <div id="checkoutRoot"></div>
+    </section>
+  </main>
+
+  <div id="siteFooterSlot"></div>
+  <script src="data.js"></script>
+  <script src="shared.js"></script>
+  <script>
+    (function () {
+      const S = window.STRIDE;
+      const coupon = new URLSearchParams(window.location.search).get('coupon') === 'STRIDE10';
+      let placedOrder = null;
+
+      const DICT = {
+        vi: { home: 'Trang chủ', cart: 'Giỏ hàng', title: 'Thanh toán', empty: 'Chưa có sản phẩm để thanh toán.', explore: 'Quay lại cửa hàng', shipInfo: 'Thông tin giao hàng', fullName: 'Họ và tên', phone: 'Số điện thoại', email: 'Email', address: 'Địa chỉ nhận hàng', note: 'Ghi chú (tuỳ chọn)', payment: 'Phương thức thanh toán', cod: 'Thanh toán khi nhận hàng (COD)', codSub: 'Kiểm tra giày trước khi thanh toán [NỘI DUNG TẠM].', qr: 'Chuyển khoản VietQR (demo)', qrSub: 'Hiển thị hướng dẫn chuyển khoản sau khi chốt đơn (tích hợp thật ở Giai đoạn 4).', placeOrder: 'Đặt hàng ngay', summary: 'Đơn hàng của bạn', subtotal: 'Tạm tính', shipping: 'Phí giao hàng', free: 'Miễn phí', discount: 'Giảm giá (STRIDE10)', total: 'Tổng cộng', errRequired: 'Vui lòng điền đầy đủ họ tên, số điện thoại, email và địa chỉ.', successTitle: 'Đặt hàng thành công (demo)!', successSub: 'Mã đơn hàng của bạn là:', trackBtn: 'Theo dõi đơn hàng', homeBtn: 'Về trang chủ' },
+        en: { home: 'Home', cart: 'Bag', title: 'Checkout', empty: 'No items ready for checkout.', explore: 'Back to shop', shipInfo: 'Shipping Information', fullName: 'Full name', phone: 'Phone number', email: 'Email', address: 'Delivery address', note: 'Order note (optional)', payment: 'Payment Method', cod: 'Cash on Delivery (COD)', codSub: 'Inspect your shoes before paying [PLACEHOLDER].', qr: 'VietQR Bank Transfer (demo)', qrSub: 'Transfer instructions shown after confirming (live gateway in Phase 4).', placeOrder: 'Place order', summary: 'Order Summary', subtotal: 'Subtotal', shipping: 'Shipping', free: 'Free', discount: 'Discount (STRIDE10)', total: 'Total', errRequired: 'Please complete your name, phone, email, and address.', successTitle: 'Order placed (demo)!', successSub: 'Your order tracking code is:', trackBtn: 'Track order', homeBtn: 'Back to home' }
+      };
+      const tr = (k) => S.t(k, DICT);
+
+      function render() {
+        S.applyLocalDict(DICT);
+        const root = document.getElementById('checkoutRoot');
+
+        if (placedOrder) {
+          root.innerHTML = `
+            <div style="padding-block: var(--space-8); max-width: 600px; margin-inline: auto;">
+              <div class="summary-card" style="text-align:center; align-items:center;">
+                <span class="status-pill status-pill--delivered">✓ OK</span>
+                <h2 class="section__title">${tr('successTitle')}</h2>
+                <p>${tr('successSub')}</p>
+                <p style="font-size:1.5rem;font-weight:700;letter-spacing:0.04em;">${placedOrder.code}</p>
+                <p class="product-card__category">${tr('total')}: ${S.formatPrice(placedOrder.total)} · ${placedOrder.payment}</p>
+                <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;">
+                  <a href="orders.html?code=${encodeURIComponent(placedOrder.code)}" class="btn btn--primary">${tr('trackBtn')}</a>
+                  <a href="index.html" class="btn btn--secondary">${tr('homeBtn')}</a>
+                </div>
+              </div>
+            </div>`;
+          return;
+        }
+
+        const cart = S.getCart();
+        if (!cart.length) {
+          root.innerHTML = `<div style="padding-block:var(--space-8);"><div class="empty-state"><p>${tr('empty')}</p><a href="shop.html" class="btn btn--primary">${tr('explore')}</a></div></div>`;
+          return;
+        }
+
+        const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+        const shipping = subtotal >= 1500000 ? 0 : 30000;
+        const discount = coupon ? Math.round(subtotal * 0.1) : 0;
+        const total = subtotal + shipping - discount;
+        const user = S.getUser();
+
+        root.innerHTML = `
+          <form id="checkoutForm" class="two-col-layout" novalidate>
+            <div class="form-stack">
+              <h2 class="section__title">${tr('shipInfo')}</h2>
+              <div class="form-grid-2">
+                <div class="form-field">
+                  <label for="coName">${tr('fullName')} *</label>
+                  <input id="coName" class="form-input" required value="${user ? user.name : ''}" placeholder="Nguyễn Văn A">
+                </div>
+                <div class="form-field">
+                  <label for="coPhone">${tr('phone')} *</label>
+                  <input id="coPhone" type="tel" class="form-input" required placeholder="090xxxxxxx">
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="coEmail">${tr('email')} *</label>
+                <input id="coEmail" type="email" class="form-input" required value="${user ? user.email : ''}" placeholder="you@email.com">
+              </div>
+              <div class="form-field">
+                <label for="coAddress">${tr('address')} *</label>
+                <input id="coAddress" class="form-input" required placeholder="Số nhà, đường, quận/huyện, tỉnh/thành">
+              </div>
+              <div class="form-field">
+                <label for="coNote">${tr('note')}</label>
+                <textarea id="coNote" class="form-textarea" placeholder="Giao giờ hành chính..."></textarea>
+              </div>
+
+              <h2 class="section__title" style="margin-top:var(--space-4);">${tr('payment')}</h2>
+              <label class="radio-card">
+                <input type="radio" name="payment" value="COD" checked>
+                <div><strong>${tr('cod')}</strong><p class="product-card__category">${tr('codSub')}</p></div>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="payment" value="VietQR">
+                <div><strong>${tr('qr')}</strong><p class="product-card__category">${tr('qrSub')}</p></div>
+              </label>
+              <p id="coError" class="form-feedback form-feedback--error" role="alert"></p>
+            </div>
+
+            <aside class="summary-card summary-card--sticky">
+              <h2 class="section__title">${tr('summary')}</h2>
+              <div class="form-stack" style="gap:10px;">
+                ${cart.map((i) => `
+                  <div class="summary-row" style="font-size:14px;">
+                    <span>${i.name} (EU ${i.size} × ${i.qty})</span>
+                    <strong>${S.formatPrice(i.price * i.qty)}</strong>
+                  </div>`).join('')}
+              </div>
+              <div class="summary-row" style="border-top:var(--border-thin);padding-top:12px;"><span>${tr('subtotal')}</span><span>${S.formatPrice(subtotal)}</span></div>
+              <div class="summary-row"><span>${tr('shipping')}</span><span>${shipping === 0 ? tr('free') : S.formatPrice(shipping)}</span></div>
+              ${discount > 0 ? `<div class="summary-row" style="color:var(--color-status-success);"><span>${tr('discount')}</span><span>−${S.formatPrice(discount)}</span></div>` : ''}
+              <div class="summary-row summary-row--total"><span>${tr('total')}</span><span>${S.formatPrice(total)}</span></div>
+              <button type="submit" class="btn btn--primary" style="width:100%;min-height:50px;">${tr('placeOrder')}</button>
+            </aside>
+          </form>`;
+
+        document.getElementById('checkoutForm')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('coName').value.trim();
+          const phone = document.getElementById('coPhone').value.trim();
+          const email = document.getElementById('coEmail').value.trim();
+          const address = document.getElementById('coAddress').value.trim();
+          const payment = document.querySelector('input[name="payment"]:checked')?.value || 'COD';
+          const err = document.getElementById('coError');
+
+          if (!name || !phone || !email || !address) {
+            err.textContent = tr('errRequired');
+            return;
+          }
+          const orders = S.getOrders();
+          const code = `STR-2026-${Math.floor(1004 + Math.random() * 8900)}`;
+          placedOrder = {
+            code,
+            date: new Date().toISOString().slice(0, 10),
+            customer: name,
+            phone,
+            email,
+            address,
+            payment,
+            status: 'pending',
+            total,
+            items: cart
+          };
+          orders.unshift(placedOrder);
+          S.saveOrders(orders);
+          S.saveCart([]);
+          render();
+        });
+      }
+
+      document.addEventListener('stride:langchange', render);
+      render();
+    })();
+  </script>
+</body>
+</html>

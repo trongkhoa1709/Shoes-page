@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STRIDE — Theo dõi đơn hàng</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="orders">
+  <div id="siteHeaderSlot"></div>
+
+  <main id="main-content">
+    <section class="page-head">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html" data-page-i18n="home">Trang chủ</a> / <span aria-current="page" data-page-i18n="title">Theo dõi đơn hàng</span>
+        </nav>
+        <h1 class="page-title" data-page-i18n="title">Theo dõi đơn hàng</h1>
+        <p class="page-lead" data-page-i18n="lead">Tra cứu trạng thái giao hàng bằng mã đơn (thử: STR-2026-1001, STR-2026-1002). [NỘI DUNG TẠM]</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <form id="lookupForm" class="summary-card" style="max-width:680px;margin-bottom:var(--space-7);" novalidate>
+          <div class="form-grid-2">
+            <div class="form-field">
+              <label for="orderCodeInput" data-page-i18n="codeLabel">Mã đơn hàng</label>
+              <input id="orderCodeInput" class="form-input" placeholder="STR-2026-1001">
+            </div>
+            <div class="form-field" style="justify-content:flex-end;">
+              <button type="submit" class="btn btn--primary" data-page-i18n="searchBtn">Tra cứu đơn</button>
+            </div>
+          </div>
+          <p id="lookupHint" class="form-feedback" role="alert"></p>
+        </form>
+
+        <h2 class="section__title" style="margin-bottom:var(--space-5);" data-page-i18n="historyTitle">Danh sách đơn hàng mẫu</h2>
+        <div id="ordersList" class="form-stack"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooterSlot"></div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/shared.js"></script>
+  <script>
+    (function () {
+      const S = window.STRIDE;
+      const initialCode = new URLSearchParams(window.location.search).get('code') || '';
+      let query = initialCode;
+
+      const DICT = {
+        vi: { home: 'Trang chủ', title: 'Theo dõi đơn hàng', lead: 'Tra cứu trạng thái giao hàng bằng mã đơn (thử: STR-2026-1001, STR-2026-1002). [NỘI DUNG TẠM]', codeLabel: 'Mã đơn hàng', searchBtn: 'Tra cứu đơn', historyTitle: 'Danh sách đơn hàng', notFound: 'Không tìm thấy mã đơn hàng này.', total: 'Tổng tiền', date: 'Ngày đặt', pay: 'Thanh toán' },
+        en: { home: 'Home', title: 'Order Tracking', lead: 'Check delivery status by order code (try: STR-2026-1001, STR-2026-1002). [PLACEHOLDER]', codeLabel: 'Order code', searchBtn: 'Look up', historyTitle: 'Order History', notFound: 'No order found matching that code.', total: 'Total', date: 'Date', pay: 'Payment' }
+      };
+      const tr = (k) => S.t(k, DICT);
+      const STEPS = ['pending', 'preparing', 'shipping', 'delivered'];
+
+      function render() {
+        S.applyLocalDict(DICT);
+        const all = S.getOrders();
+        const filtered = query.trim()
+          ? all.filter((o) => o.code.toLowerCase().includes(query.trim().toLowerCase()))
+          : all;
+        const list = document.getElementById('ordersList');
+        const hint = document.getElementById('lookupHint');
+
+        if (!filtered.length) {
+          hint.textContent = tr('notFound');
+          hint.className = 'form-feedback form-feedback--error';
+          list.innerHTML = '';
+          return;
+        }
+        hint.textContent = '';
+
+        list.innerHTML = filtered.map((o) => {
+          const stepIdx = STEPS.indexOf(o.status);
+          return `
+            <article class="order-card">
+              <div class="order-card__head">
+                <div>
+                  <h3 style="font-size:1.125rem;font-weight:700;">${o.code}</h3>
+                  <p class="product-card__category">${tr('date')}: ${o.date} · ${o.customer} · ${tr('pay')}: ${o.payment}</p>
+                </div>
+                <span class="status-pill status-pill--${o.status}">${S.statusLabel(o.status)}</span>
+              </div>
+              <div class="timeline" aria-label="Tiến trình giao hàng">
+                ${STEPS.map((st, idx) => `
+                  <div class="timeline__step ${o.status !== 'cancelled' && idx <= stepIdx ? 'is-done' : ''}">
+                    <span>${S.statusLabel(st)}</span>
+                  </div>
+                `).join('')}
+              </div>
+              <div class="form-stack" style="gap:6px;">
+                ${(o.items || []).map((i) => `<div class="summary-row" style="font-size:14px;"><span>${i.name} (EU ${i.size} × ${i.qty})</span><span>${S.formatPrice(i.price * i.qty)}</span></div>`).join('')}
+              </div>
+              <div class="summary-row summary-row--total" style="padding-top:12px;">
+                <span>${tr('total')}</span><span>${S.formatPrice(o.total)}</span>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('orderCodeInput').value = initialCode;
+      document.getElementById('lookupForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        query = document.getElementById('orderCodeInput').value;
+        render();
+      });
+      document.addEventListener('stride:langchange', render);
+      render();
+    })();
+  </script>
+</body>
+</html>

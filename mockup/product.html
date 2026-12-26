@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STRIDE — Chi tiết sản phẩm (Mockup)</title>
+  <meta name="description" content="Xem hình ảnh, chọn kích cỡ EU, số lượng và đặt mua giày thể thao STRIDE.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="product">
+  <div id="siteHeaderSlot"></div>
+
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumb" style="padding-top: var(--space-5);" aria-label="Breadcrumb" id="pdpBreadcrumb"></nav>
+      <div id="pdpContainer" class="pdp-grid"></div>
+    </div>
+
+    <section class="section section--tight-top">
+      <div class="container">
+        <div class="section__header">
+          <h2 class="section__title" data-page-i18n="related">Sản phẩm liên quan</h2>
+          <a href="shop.html" class="btn btn--ghost" data-page-i18n="viewAll">Xem tất cả</a>
+        </div>
+        <div id="relatedGrid" class="product-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Sticky Action Bar -->
+  <div id="mobilePdpBar" class="mobile-pdp-bar"></div>
+
+  <!-- Size Guide Modal -->
+  <div id="sizeModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="sizeModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h2 id="sizeModalTitle" class="section__title" data-page-i18n="sizeGuideTitle">Bảng quy đổi size EU [NỘI DUNG TẠM]</h2>
+        <button type="button" id="closeSizeModal" class="icon-btn" aria-label="Đóng">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>EU</th><th>US (Men)</th><th>CM (Chiều dài chân)</th></tr></thead>
+          <tbody>
+            <tr><td>35</td><td>3.5</td><td>22.0</td></tr>
+            <tr><td>36</td><td>4</td><td>22.5</td></tr>
+            <tr><td>37</td><td>5</td><td>23.5</td></tr>
+            <tr><td>38</td><td>5.5</td><td>24.0</td></tr>
+            <tr><td>39</td><td>6.5</td><td>24.5</td></tr>
+            <tr><td>40</td><td>7</td><td>25.0</td></tr>
+            <tr><td>41</td><td>8</td><td>26.0</td></tr>
+            <tr><td>42</td><td>8.5</td><td>26.5</td></tr>
+            <tr><td>43</td><td>9.5</td><td>27.5</td></tr>
+            <tr><td>44</td><td>10</td><td>28.0</td></tr>
+            <tr><td>45</td><td>11</td><td>29.0</td></tr>
+            <tr><td>46</td><td>12</td><td>30.0</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div id="siteFooterSlot"></div>
+  <script src="data.js"></script>
+  <script src="shared.js"></script>
+  <script>
+    (function () {
+      const S = window.STRIDE;
+      const params = new URLSearchParams(window.location.search);
+      const products = S.getProducts();
+      const prod = products.find((p) => p.slug === params.get('slug')) || products[0];
+
+      let activeImg = 0;
+      let activeColor = prod.colors[0] || 'black';
+      let activeSize = prod.sizes.find((sz) => !prod.stock || prod.stock[sz] > 0) || prod.sizes[0];
+      let qty = 1;
+
+      const DICT = {
+        vi: { home: 'Trang chủ', shop: 'Sản phẩm', selectColor: 'Chọn màu', selectSize: 'Chọn kích cỡ (EU)', sizeGuide: 'Bảng quy đổi size', sizeGuideTitle: 'Bảng quy đổi size EU [NỘI DUNG TẠM]', qty: 'Số lượng', stockLeft: 'Còn', pairs: 'đôi', buyNow: 'Mua ngay', desc: 'Mô tả chi tiết', specs: 'Thông số kỹ thuật', ship: 'Vận chuyển & Đổi trả', shipBody: 'Miễn phí vận chuyển cho đơn từ 1.500.000₫. Đổi size trong vòng 30 ngày với sản phẩm chưa sử dụng. [NỘI DUNG TẠM]', reviews: 'Đánh giá khách hàng', reviewsBody: 'Đánh giá mẫu trung bình 4.8–4.9/5 từ khách hàng đã mua hàng. [NỘI DUNG TẠM]', related: 'Sản phẩm liên quan', viewAll: 'Xem tất cả', chooseSizeErr: 'Size này hiện đã hết hàng, vui lòng chọn size khác.' },
+        en: { home: 'Home', shop: 'Shop', selectColor: 'Select color', selectSize: 'Select size (EU)', sizeGuide: 'Size guide', sizeGuideTitle: 'EU Size Conversion Chart [PLACEHOLDER]', qty: 'Quantity', stockLeft: 'In stock:', pairs: 'pairs', buyNow: 'Buy now', desc: 'Description', specs: 'Specifications', ship: 'Shipping & Returns', shipBody: 'Free shipping over 1,500,000 VND. Easy 30-day size exchanges on unworn items. [PLACEHOLDER]', reviews: 'Customer reviews', reviewsBody: 'Average demo rating 4.8–4.9/5 from verified buyers. [PLACEHOLDER]', related: 'Related products', viewAll: 'View all', chooseSizeErr: 'This size is out of stock. Please pick another.' }
+      };
+      const tr = (k) => S.t(k, DICT);
+
+      function render() {
+        S.applyLocalDict(DICT);
+        document.title = `${prod.name} — STRIDE`;
+        const isSale = prod.comparePrice !== null && prod.comparePrice > prod.price;
+        const lang = S.getLang();
+        const gallery = prod.gallery && prod.gallery.length ? prod.gallery : [prod.img];
+        const sizeStock = prod.stock ? (prod.stock[activeSize] ?? 0) : 10;
+
+        document.getElementById('pdpBreadcrumb').innerHTML = `
+          <a href="index.html">${tr('home')}</a> / <a href="shop.html">${tr('shop')}</a> / <span aria-current="page">${prod.name}</span>
+        `;
+
+        document.getElementById('pdpContainer').innerHTML = `
+          <div class="pdp-gallery">
+            <div class="pdp-thumbs">
+              ${gallery.map((g, i) => `
+                <button type="button" class="pdp-thumb" data-img-idx="${i}" aria-pressed="${i === activeImg}" aria-label="${prod.name} ${i + 1}">
+                  <img src="${g}" alt="${prod.name}" width="80" height="80">
+                </button>
+              `).join('')}
+            </div>
+            <div class="pdp-main-media">
+              <img src="${gallery[activeImg]}" alt="${lang === 'en' ? prod.altEn : prod.altVi}" width="800" height="800">
+            </div>
+          </div>
+
+          <div class="pdp-info">
+            <div>
+              <div style="display:flex;gap:6px;margin-bottom:10px;">
+                ${(prod.badges || []).map((b) => `<span class="badge badge--${b}">${b === 'new' ? S.t('badgeNew') : b === 'bestseller' ? S.t('badgeBestseller') : S.t('badgeSale')}</span>`).join('')}
+              </div>
+              <h1 class="pdp-title">${prod.name}</h1>
+              <p class="product-card__category" style="margin-top:4px;">${S.categoryLabel(prod.category)} · ${S.genderLabel(prod.gender)} · ★ ${prod.rating} (${prod.reviewsCount})</p>
+              <div class="product-card__pricing" style="margin-top:12px;">
+                <span class="pdp-price ${isSale ? 'product-card__price--sale' : ''}">${S.formatPrice(prod.price)}</span>
+                ${isSale ? `<span class="product-card__compare">${S.formatPrice(prod.comparePrice)}</span>` : ''}
+              </div>
+            </div>
+
+            <div>
+              <p style="font-weight:600;margin-bottom:8px;">${tr('selectColor')}: <span>${S.colorName(activeColor)}</span></p>
+              <div class="swatches">
+                ${prod.colors.map((c) => `<button type="button" class="swatch" style="--swatch-color:${S.colorHex(c)};" data-pdp-color="${c}" aria-label="${S.colorName(c)}" aria-pressed="${c === activeColor}"></button>`).join('')}
+              </div>
+            </div>
+
+            <div>
+              <div class="pdp-size-head">
+                <strong id="size-guide">${tr('selectSize')}</strong>
+                <button type="button" class="btn btn--ghost btn--sm" id="openSizeModal">${tr('sizeGuide')}</button>
+              </div>
+              <div class="pdp-size-grid">
+                ${prod.sizes.map((sz) => {
+                  const st = prod.stock ? (prod.stock[sz] ?? 0) : 10;
+                  return `<button type="button" class="size-btn" data-pdp-size="${sz}" aria-pressed="${sz === activeSize}" ${st <= 0 ? 'disabled aria-disabled="true"' : ''}>EU ${sz}</button>`;
+                }).join('')}
+              </div>
+              <p class="${sizeStock > 0 && sizeStock < 5 ? 'low-stock' : 'product-card__category'}" style="margin-top:8px;">
+                ${sizeStock > 0 ? `${tr('stockLeft')} ${sizeStock} ${tr('pairs')}` : S.t('outOfStock')}
+              </p>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:16px;">
+              <strong>${tr('qty')}</strong>
+              <div class="qty-control">
+                <button type="button" class="qty-control__btn" id="qtyDec" aria-label="Giảm">−</button>
+                <span class="qty-control__val" id="qtyVal">${qty}</span>
+                <button type="button" class="qty-control__btn" id="qtyInc" aria-label="Tăng">+</button>
+              </div>
+            </div>
+
+            <div class="pdp-cta-stack">
+              <button type="button" class="btn btn--primary" id="pdpAddBtn" ${sizeStock <= 0 ? 'disabled' : ''}>${S.t('addToBag')}</button>
+              <button type="button" class="btn btn--secondary" id="pdpBuyBtn" ${sizeStock <= 0 ? 'disabled' : ''}>${tr('buyNow')}</button>
+            </div>
+
+            <div class="accordion">
+              <details class="accordion-item" open>
+                <summary>${tr('desc')}</summary>
+                <div class="accordion-item__body"><p>${lang === 'en' ? prod.descEn : prod.descVi}</p></div>
+              </details>
+              <details class="accordion-item">
+                <summary>${tr('specs')}</summary>
+                <div class="accordion-item__body"><ul>${(lang === 'en' ? prod.specsEn : prod.specsVi).map((s) => `<li>${s}</li>`).join('')}</ul></div>
+              </details>
+              <details class="accordion-item">
+                <summary>${tr('ship')}</summary>
+                <div class="accordion-item__body"><p>${tr('shipBody')}</p></div>
+              </details>
+              <details class="accordion-item">
+                <summary>${tr('reviews')} (${prod.reviewsCount})</summary>
+                <div class="accordion-item__body"><p>${tr('reviewsBody')}</p></div>
+              </details>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('mobilePdpBar').innerHTML = `
+          <div>
+            <div style="font-size:12px;color:var(--color-text-secondary);">EU ${activeSize}</div>
+            <strong>${S.formatPrice(prod.price)}</strong>
+          </div>
+          <button type="button" class="btn btn--primary" id="mobileAddBtn" ${sizeStock <= 0 ? 'disabled' : ''}>${S.t('addToBag')}</button>
+        `;
+
+        const related = products.filter((p) => p.id !== prod.id).slice(0, 4);
+        const relGrid = document.getElementById('relatedGrid');
+        relGrid.innerHTML = related.map((p) => S.renderProductCard(p)).join('');
+
+        bindPdp();
+      }
+
+      function bindPdp() {
+        document.querySelectorAll('[data-img-idx]').forEach((b) => b.addEventListener('click', () => { activeImg = Number(b.getAttribute('data-img-idx')); render(); }));
+        document.querySelectorAll('[data-pdp-color]').forEach((b) => b.addEventListener('click', () => { activeColor = b.getAttribute('data-pdp-color'); render(); }));
+        document.querySelectorAll('[data-pdp-size]').forEach((b) => b.addEventListener('click', () => { activeSize = Number(b.getAttribute('data-pdp-size')); qty = 1; render(); }));
+        document.getElementById('qtyDec')?.addEventListener('click', () => { qty = Math.max(1, qty - 1); document.getElementById('qtyVal').textContent = qty; });
+        document.getElementById('qtyInc')?.addEventListener('click', () => {
+          const max = prod.stock ? (prod.stock[activeSize] || 1) : 10;
+          qty = Math.min(max, qty + 1);
+          document.getElementById('qtyVal').textContent = qty;
+        });
+        const doAdd = () => {
+          if (prod.stock && prod.stock[activeSize] <= 0) { S.showToast(tr('chooseSizeErr')); return false; }
+          S.addToCart(prod.id, activeSize, activeColor, qty);
+          return true;
+        };
+        document.getElementById('pdpAddBtn')?.addEventListener('click', doAdd);
+        document.getElementById('mobileAddBtn')?.addEventListener('click', doAdd);
+        document.getElementById('pdpBuyBtn')?.addEventListener('click', () => { if (doAdd()) window.location.href = 'checkout.html'; });
+        document.getElementById('openSizeModal')?.addEventListener('click', () => { document.getElementById('sizeModal').hidden = false; document.getElementById('closeSizeModal').focus(); });
+      }
+
+      const sizeModal = document.getElementById('sizeModal');
+      document.getElementById('closeSizeModal')?.addEventListener('click', () => { sizeModal.hidden = true; });
+      sizeModal?.addEventListener('click', (e) => { if (e.target === sizeModal) sizeModal.hidden = true; });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !sizeModal.hidden) sizeModal.hidden = true; });
+
+      S.bindProductGridEvents(document.getElementById('relatedGrid'));
+      document.addEventListener('stride:langchange', render);
+      render();
+      if (window.location.hash === '#size-guide') sizeModal.hidden = false;
+    })();
+  </script>
+</body>
+</html>

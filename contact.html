@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STRIDE — Liên hệ</title>
+  <meta name="description" content="Liên hệ STRIDE để được tư vấn chọn size EU, giao hàng và đổi trả.">
+  <meta property="og:title" content="STRIDE – Sports Shoes Store">
+  <meta property="og:description" content="Liên hệ STRIDE để được tư vấn chọn size EU, giao hàng và đổi trả.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ditikay.cv/contact.html">
+  <meta property="og:image" content="https://ditikay.cv/assets/images/hero-stride.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="contact">
+  <div id="siteHeaderSlot"></div>
+
+  <main id="main-content">
+    <section class="page-head">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html" data-page-i18n="home">Trang chủ</a> / <span aria-current="page" data-page-i18n="title">Liên hệ</span>
+        </nav>
+        <h1 class="page-title" data-page-i18n="title">Liên hệ &amp; Hỗ trợ</h1>
+        <p class="page-lead" data-page-i18n="lead">Cần tư vấn chọn size hoặc kiểm tra đơn hàng? Gửi tin nhắn cho STRIDE nhé. [NỘI DUNG TẠM]</p>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="two-col-layout">
+        <div class="form-stack">
+          <div class="summary-card">
+            <h2 class="section__title" data-page-i18n="infoTitle">Thông tin cửa hàng</h2>
+            <p data-page-i18n="address"><strong>Địa chỉ:</strong> [NỘI DUNG TẠM]</p>
+            <p data-page-i18n="hotline"><strong>Hotline:</strong> [NỘI DUNG TẠM]</p>
+            <p data-page-i18n="emailInfo"><strong>Email:</strong> [NỘI DUNG TẠM]</p>
+            <p data-page-i18n="hours"><strong>Giờ mở cửa:</strong> 09:00 – 21:30 hằng ngày [NỘI DUNG TẠM]</p>
+          </div>
+
+          <div id="faq">
+            <h2 class="section__title" style="margin-bottom:var(--space-3);" data-page-i18n="faqTitle">Câu hỏi thường gặp</h2>
+            <div class="accordion">
+              <details class="accordion-item" open>
+                <summary data-page-i18n="q1">Đặt giày online có được đổi size không?</summary>
+                <div class="accordion-item__body"><p data-page-i18n="a1">Có. Hỗ trợ đổi size trong vòng 30 ngày nếu sản phẩm còn nguyên tem hộp và chưa sử dụng ngoài trời. [NỘI DUNG TẠM]</p></div>
+              </details>
+              <details class="accordion-item">
+                <summary data-page-i18n="q2">Thời gian giao hàng mất bao lâu?</summary>
+                <div class="accordion-item__body"><p data-page-i18n="a2">Nội thành 1–2 ngày, các tỉnh thành khác 2–4 ngày làm việc. [NỘI DUNG TẠM]</p></div>
+              </details>
+              <details class="accordion-item">
+                <summary data-page-i18n="q3">Tôi có thể thanh toán bằng hình thức nào?</summary>
+                <div class="accordion-item__body"><p data-page-i18n="a3">Hỗ trợ thanh toán khi nhận hàng (COD) và chuyển khoản VietQR. [NỘI DUNG TẠM]</p></div>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <form id="contactForm" class="summary-card" novalidate>
+          <h2 class="section__title" data-page-i18n="formTitle">Gửi tin nhắn</h2>
+          <div class="form-field">
+            <label for="ctName" data-page-i18n="fullName">Họ và tên</label>
+            <input id="ctName" class="form-input" required>
+          </div>
+          <div class="form-field">
+            <label for="ctEmail">Email</label>
+            <input id="ctEmail" type="email" class="form-input" required>
+          </div>
+          <div class="form-field">
+            <label for="ctTopic" data-page-i18n="topic">Chủ đề</label>
+            <select id="ctTopic" class="form-input">
+              <option data-page-i18n="tSize">Tư vấn chọn size</option>
+              <option data-page-i18n="tOrder">Hỗ trợ đơn hàng</option>
+              <option data-page-i18n="tReturn">Đổi trả / Bảo hành</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="ctMsg" data-page-i18n="msg">Nội dung</label>
+            <textarea id="ctMsg" class="form-textarea" required></textarea>
+          </div>
+          <p id="ctFeedback" class="form-feedback" role="alert"></p>
+          <button type="submit" class="btn btn--primary" data-page-i18n="send">Gửi tin nhắn</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooterSlot"></div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/shared.js"></script>
+  <script>
+    (function () {
+      const S = window.STRIDE;
+      const DICT = {
+        vi: { home: 'Trang chủ', title: 'Liên hệ & Hỗ trợ', lead: 'Cần tư vấn chọn size hoặc kiểm tra đơn hàng? Gửi tin nhắn cho STRIDE nhé. [NỘI DUNG TẠM]', infoTitle: 'Thông tin cửa hàng', faqTitle: 'Câu hỏi thường gặp', q1: 'Đặt giày online có được đổi size không?', a1: 'Có. Hỗ trợ đổi size trong vòng 30 ngày nếu sản phẩm còn nguyên tem hộp và chưa sử dụng ngoài trời. [NỘI DUNG TẠM]', q2: 'Thời gian giao hàng mất bao lâu?', a2: 'Nội thành 1–2 ngày, các tỉnh thành khác 2–4 ngày làm việc. [NỘI DUNG TẠM]', q3: 'Tôi có thể thanh toán bằng hình thức nào?', a3: 'Hỗ trợ thanh toán khi nhận hàng (COD) và chuyển khoản VietQR. [NỘI DUNG TẠM]', formTitle: 'Gửi tin nhắn', fullName: 'Họ và tên', topic: 'Chủ đề', tSize: 'Tư vấn chọn size', tOrder: 'Hỗ trợ đơn hàng', tReturn: 'Đổi trả / Bảo hành', msg: 'Nội dung', send: 'Gửi tin nhắn', err: 'Vui lòng điền họ tên, email và nội dung.', ok: 'Đã nhận tin nhắn (mockup demo, chưa gửi server).' },
+        en: { home: 'Home', title: 'Contact & Support', lead: 'Need sizing advice or order help? Send STRIDE a message. [PLACEHOLDER]', infoTitle: 'Store Information', faqTitle: 'Frequently Asked Questions', q1: 'Can I exchange sizes for online orders?', a1: 'Yes, within 30 days for unworn pairs in original packaging. [PLACEHOLDER]', q2: 'How long does shipping take?', a2: '1–2 days in city centers, 2–4 business days nationwide. [PLACEHOLDER]', q3: 'What payment methods are accepted?', a3: 'COD and VietQR bank transfer. [PLACEHOLDER]', formTitle: 'Send a Message', fullName: 'Full name', topic: 'Topic', tSize: 'Sizing advice', tOrder: 'Order support', tReturn: 'Returns / Warranty', msg: 'Message', send: 'Send message', err: 'Please fill in your name, email, and message.', ok: 'Message received (mockup demo — not sent to server).' }
+      };
+      const render = () => S.applyLocalDict(DICT);
+      document.addEventListener('stride:langchange', render);
+      document.getElementById('contactForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fb = document.getElementById('ctFeedback');
+        const name = document.getElementById('ctName').value.trim();
+        const email = document.getElementById('ctEmail').value.trim();
+        const msg = document.getElementById('ctMsg').value.trim();
+        if (!name || !email || !msg) {
+          fb.textContent = S.t('err', DICT);
+          fb.className = 'form-feedback form-feedback--error';
+          return;
+        }
+        fb.textContent = S.t('ok', DICT);
+        fb.className = 'form-feedback form-feedback--success';
+        e.target.reset();
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>

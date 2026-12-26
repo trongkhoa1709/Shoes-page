@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STRIDE — Đăng nhập / Đăng ký</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="auth">
+  <div id="siteHeaderSlot"></div>
+
+  <main id="main-content">
+    <section class="container auth-wrap">
+      <div class="auth-card" id="authCard"></div>
+    </section>
+  </main>
+
+  <div id="siteFooterSlot"></div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/shared.js"></script>
+  <script>
+    (function () {
+      const S = window.STRIDE;
+      let tab = 'login';
+
+      const DICT = {
+        vi: { login: 'Đăng nhập', register: 'Đăng ký', email: 'Email', password: 'Mật khẩu', name: 'Họ và tên', show: 'Hiện', hide: 'Ẩn', forgot: 'Quên mật khẩu?', errEmpty: 'Vui lòng điền đầy đủ thông tin.', demoNote: 'Chế độ mockup demo: lưu phiên cục bộ trên trình duyệt (xác thực bảo mật PHP sẽ làm ở Giai đoạn 4).', welcome: 'Xin chào', logout: 'Đăng xuất', orders: 'Xem đơn hàng của tôi', shop: 'Tiếp tục mua sắm' },
+        en: { login: 'Sign In', register: 'Create Account', email: 'Email', password: 'Password', name: 'Full name', show: 'Show', hide: 'Hide', forgot: 'Forgot password?', errEmpty: 'Please fill in all required fields.', demoNote: 'Mockup demo mode: session stored locally in browser (secure PHP auth in Phase 4).', welcome: 'Welcome back', logout: 'Sign out', orders: 'View my orders', shop: 'Continue shopping' }
+      };
+      const tr = (k) => S.t(k, DICT);
+
+      function render() {
+        const card = document.getElementById('authCard');
+        const user = S.getUser();
+        if (user) {
+          card.innerHTML = `
+            <div class="form-stack" style="text-align:center;align-items:center;">
+              <h1 class="page-title">${tr('welcome')}, ${user.name}</h1>
+              <p class="product-card__category">${user.email}</p>
+              <a href="orders.html" class="btn btn--primary" style="width:100%;">${tr('orders')}</a>
+              <a href="shop.html" class="btn btn--secondary" style="width:100%;">${tr('shop')}</a>
+              <button type="button" id="logoutBtn" class="btn btn--ghost">${tr('logout')}</button>
+            </div>`;
+          document.getElementById('logoutBtn')?.addEventListener('click', () => { S.setUser(null); S.renderHeaderFooter(); render(); });
+          return;
+        }
+
+        card.innerHTML = `
+          <h1 class="sr-only">${tr(tab)}</h1>
+          <div class="auth-tabs" role="tablist">
+            <button type="button" class="auth-tab" role="tab" data-tab="login" aria-selected="${tab === 'login'}">${tr('login')}</button>
+            <button type="button" class="auth-tab" role="tab" data-tab="register" aria-selected="${tab === 'register'}">${tr('register')}</button>
+          </div>
+          <form id="authForm" class="form-stack" novalidate>
+            ${tab === 'register' ? `
+              <div class="form-field">
+                <label for="authName">${tr('name')}</label>
+                <input id="authName" class="form-input" autocomplete="name" required placeholder="Nguyễn Văn A">
+              </div>` : ''}
+            <div class="form-field">
+              <label for="authEmail">${tr('email')}</label>
+              <input id="authEmail" type="email" class="form-input" autocomplete="email" required placeholder="you@email.com">
+            </div>
+            <div class="form-field">
+              <label for="authPass">${tr('password')}</label>
+              <div class="input-password-wrap">
+                <input id="authPass" type="password" class="form-input" required placeholder="••••••••">
+                <button type="button" class="input-password-toggle" id="togglePass">${tr('show')}</button>
+              </div>
+            </div>
+            <p id="authErr" class="form-feedback form-feedback--error" role="alert"></p>
+            <button type="submit" class="btn btn--primary" style="width:100%;">${tr(tab)}</button>
+            <p class="product-card__category" style="text-align:center;">${tr('demoNote')}</p>
+          </form>
+        `;
+
+        card.querySelectorAll('.auth-tab').forEach((b) => b.addEventListener('click', () => { tab = b.getAttribute('data-tab'); render(); }));
+        const pass = document.getElementById('authPass');
+        const toggle = document.getElementById('togglePass');
+        toggle?.addEventListener('click', () => {
+          const isPw = pass.type === 'password';
+          pass.type = isPw ? 'text' : 'password';
+          toggle.textContent = isPw ? tr('hide') : tr('show');
+        });
+        document.getElementById('authForm')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const email = document.getElementById('authEmail').value.trim();
+          const pw = pass.value.trim();
+          const name = tab === 'register' ? document.getElementById('authName').value.trim() : (email.split('@')[0] || 'STRIDE User');
+          if (!email || !pw || (tab === 'register' && !name)) {
+            document.getElementById('authErr').textContent = tr('errEmpty');
+            return;
+          }
+          S.setUser({ name, email });
+          S.renderHeaderFooter();
+          render();
+        });
+      }
+
+      document.addEventListener('stride:langchange', render);
+      render();
+    })();
+  </script>
+</body>
+</html>

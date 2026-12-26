@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STRIDE — Danh mục sản phẩm</title>
+  <meta name="description" content="Danh mục giày thể thao STRIDE theo môn thể thao và đối tượng nam, nữ, trẻ em.">
+  <meta property="og:title" content="STRIDE – Sports Shoes Store">
+  <meta property="og:description" content="Danh mục giày thể thao STRIDE theo môn thể thao và đối tượng nam, nữ, trẻ em.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ditikay.cv/categories.html">
+  <meta property="og:image" content="https://ditikay.cv/assets/images/hero-stride.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="categories">
+  <div id="siteHeaderSlot"></div>
+
+  <main id="main-content">
+    <section class="page-head">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html" data-page-i18n="home">Trang chủ</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-page-i18n="title">Danh mục sản phẩm</span>
+        </nav>
+        <h1 class="page-title" data-page-i18n="title">Danh mục sản phẩm</h1>
+        <p class="page-lead" data-page-i18n="lead">Chọn nhanh theo môn thể thao hoặc đối tượng để mở danh sách đã áp sẵn bộ lọc. [NỘI DUNG TẠM]</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section__header">
+          <h2 class="section__title" data-page-i18n="bySport">Theo dòng giày</h2>
+          <a href="shop.html" class="btn btn--ghost" data-page-i18n="viewAll">Xem tất cả</a>
+        </div>
+        <div id="sportCategories" class="cat-large-grid cat-large-grid--4"></div>
+      </div>
+    </section>
+
+    <section class="section section--tight-top">
+      <div class="container">
+        <div class="section__header">
+          <h2 class="section__title" data-page-i18n="byGender">Theo đối tượng</h2>
+        </div>
+        <div id="genderCategories" class="cat-large-grid cat-large-grid--3"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooterSlot"></div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/shared.js"></script>
+  <script>
+    (function () {
+      const S = window.STRIDE;
+      const DICT = {
+        vi: { home: 'Trang chủ', title: 'Danh mục sản phẩm', lead: 'Chọn nhanh theo môn thể thao hoặc đối tượng để mở danh sách đã áp sẵn bộ lọc. [NỘI DUNG TẠM]', bySport: 'Theo dòng giày', byGender: 'Theo đối tượng', viewAll: 'Xem tất cả', items: 'sản phẩm' },
+        en: { home: 'Home', title: 'Categories', lead: 'Jump straight into pre-filtered footwear by sport or audience. [PLACEHOLDER]', bySport: 'By shoe type', byGender: 'By audience', viewAll: 'View all', items: 'styles' }
+      };
+
+      function render() {
+        S.applyLocalDict(DICT);
+        const products = S.getProducts();
+        const sports = [
+          { key: 'basketball', img: 'assets/images/shoe-basketball.jpg' },
+          { key: 'running', img: 'assets/images/shoe-running.jpg' },
+          { key: 'sneaker', img: 'assets/images/shoe-sneaker.jpg' },
+          { key: 'fashion', img: 'assets/images/collection-court.jpg' }
+        ];
+        const genders = [
+          { key: 'men', img: 'assets/images/hero-stride.jpg' },
+          { key: 'women', img: 'assets/images/shoe-sneaker.jpg' },
+          { key: 'kids', img: 'assets/images/shoe-kids.jpg' }
+        ];
+
+        document.getElementById('sportCategories').innerHTML = sports.map((c) => {
+          const count = products.filter((p) => p.category === c.key).length;
+          return `
+            <a href="shop.html?category=${c.key}" class="cat-tile">
+              <div class="cat-tile__media"><img class="cat-tile__img" src="${c.img}" alt="${S.categoryLabel(c.key)}" width="640" height="480" loading="lazy"></div>
+              <div class="cat-tile__body">
+                <div>
+                  <h3 class="cat-tile__title">${S.categoryLabel(c.key)}</h3>
+                  <span class="cat-tile__meta">${count} ${S.t('items', DICT)}</span>
+                </div>
+                <span aria-hidden="true">→</span>
+              </div>
+            </a>`;
+        }).join('');
+
+        document.getElementById('genderCategories').innerHTML = genders.map((g) => {
+          const count = products.filter((p) => p.gender === g.key || p.gender === 'unisex').length;
+          return `
+            <a href="shop.html?gender=${g.key}" class="cat-tile">
+              <div class="cat-tile__media"><img class="cat-tile__img" src="${g.img}" alt="${S.genderLabel(g.key)}" width="640" height="480" loading="lazy"></div>
+              <div class="cat-tile__body">
+                <div>
+                  <h3 class="cat-tile__title">${S.genderLabel(g.key)}</h3>
+                  <span class="cat-tile__meta">${count} ${S.t('items', DICT)}</span>
+                </div>
+                <span aria-hidden="true">→</span>
+              </div>
+            </a>`;
+        }).join('');
+      }
+
+      document.addEventListener('stride:langchange', render);
+      render();
+    })();
+  </script>
+</body>
+</html>

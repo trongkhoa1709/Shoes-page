@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STRIDE — Bộ sưu tập</title>
+  <meta name="description" content="Khám phá các bộ sưu tập giày thể thao STRIDE: Court Series, Pace Series, Clean Low và Spark Junior.">
+  <meta property="og:title" content="STRIDE – Sports Shoes Store">
+  <meta property="og:description" content="Khám phá các bộ sưu tập giày thể thao STRIDE: Court Series, Pace Series, Clean Low và Spark Junior.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ditikay.cv/collections.html">
+  <meta property="og:image" content="https://ditikay.cv/assets/images/hero-stride.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="collections">
+  <div id="siteHeaderSlot"></div>
+
+  <main id="main-content">
+    <section class="page-head page-head--muted">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html" data-page-i18n="home">Trang chủ</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-page-i18n="colTitle">Bộ sưu tập STRIDE</span>
+        </nav>
+
+        <div class="collection-banner">
+          <div>
+            <p class="section__eyebrow">STRIDE SERIES · 2026</p>
+            <h1 id="collectionHeading" class="page-title" data-page-i18n="colTitle">Bộ sưu tập STRIDE</h1>
+            <p id="collectionDesc" class="page-lead">Bộ sưu tập tối giản tập trung vào hiệu năng sân đấu và phong cách hằng ngày. [NỘI DUNG TẠM]</p>
+          </div>
+          <div class="collection-banner__media">
+            <img id="collectionImg" class="collection-banner__img" src="assets/images/collection-court.jpg" alt="Bộ sưu tập STRIDE" width="800" height="450">
+          </div>
+        </div>
+
+        <div id="seriesStrip" class="pill-strip" role="navigation" aria-label="Chọn bộ sưu tập"></div>
+      </div>
+    </section>
+
+    <div class="plp-toolbar">
+      <div class="container plp-toolbar__inner">
+        <span id="plpCount" class="plp-toolbar__count" aria-live="polite">0 sản phẩm</span>
+        <div class="plp-toolbar__controls">
+          <button type="button" id="toggleFiltersBtn" class="btn btn--secondary btn--sm">Ẩn bộ lọc</button>
+          <label for="sortSelect" class="sr-only" data-page-i18n="sortLabel">Sắp xếp</label>
+          <select id="sortSelect" class="sort-select">
+            <option value="newest" data-page-i18n="sortNew">Mới nhất</option>
+            <option value="bestseller" data-page-i18n="sortBest">Bán chạy</option>
+            <option value="price_asc" data-page-i18n="sortLow">Giá thấp → cao</option>
+            <option value="price_desc" data-page-i18n="sortHigh">Giá cao → thấp</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <section class="container">
+      <div id="plpLayout" class="plp-layout">
+        <aside id="filterPanel" class="filter-panel" aria-label="Bộ lọc sản phẩm"></aside>
+        <div>
+          <div id="activeChips" class="active-chips" aria-label="Bộ lọc đang áp dụng"></div>
+          <div id="plpGrid" class="plp-grid" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooterSlot"></div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/shared.js"></script>
+  <script src="assets/js/plp.js"></script>
+</body>
+</html>

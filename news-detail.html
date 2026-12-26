@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STRIDE — Chi tiết bài viết</title>
+  <meta name="description" content="Bài viết cẩm nang giày thể thao và tin tức mới nhất từ STRIDE.">
+  <meta property="og:title" content="STRIDE – Sports Shoes Store">
+  <meta property="og:description" content="Bài viết cẩm nang giày thể thao và tin tức mới nhất từ STRIDE.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ditikay.cv/news-detail.html">
+  <meta property="og:image" content="https://ditikay.cv/assets/images/hero-stride.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="news">
+  <div id="siteHeaderSlot"></div>
+
+  <main id="main-content">
+    <article class="container article-wrap" id="articleRoot"></article>
+  </main>
+
+  <div id="siteFooterSlot"></div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/shared.js"></script>
+  <script>
+    (function () {
+      const S = window.STRIDE;
+      const D = window.STRIDE_DATA;
+      const slug = new URLSearchParams(window.location.search).get('slug');
+      const post = D.NEWS.find((n) => n.slug === slug) || D.NEWS[0];
+
+      function render() {
+        const lang = S.getLang();
+        const title = lang === 'en' ? post.titleEn : post.titleVi;
+        document.title = `${title} — STRIDE`;
+        document.getElementById('articleRoot').innerHTML = `
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">${lang === 'en' ? 'Home' : 'Trang chủ'}</a> /
+            <a href="news.html">${lang === 'en' ? 'News' : 'Tin tức'}</a> /
+            <span aria-current="page">${lang === 'en' ? post.categoryEn : post.categoryVi}</span>
+          </nav>
+          <span class="badge badge--new" style="margin-bottom:12px;">${lang === 'en' ? post.categoryEn : post.categoryVi}</span>
+          <h1 class="page-title">${title}</h1>
+          <p class="news-card__date" style="margin-top:8px;">${post.date}</p>
+          <img class="article-hero" src="${post.img}" alt="${title}" width="960" height="540">
+          <div class="article-body">
+            ${(lang === 'en' ? post.bodyEn : post.bodyVi).map((p) => `<p>${p}</p>`).join('')}
+          </div>
+          <div style="margin-top:var(--space-7);display:flex;gap:12px;flex-wrap:wrap;">
+            <a href="news.html" class="btn btn--secondary">← ${lang === 'en' ? 'All articles' : 'Tất cả bài viết'}</a>
+            <a href="shop.html" class="btn btn--primary">${lang === 'en' ? 'Shop footwear' : 'Xem sản phẩm'}</a>
+          </div>
+        `;
+      }
+      document.addEventListener('stride:langchange', render);
+      render();
+    })();
+  </script>
+</body>
+</html>

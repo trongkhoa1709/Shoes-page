@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STRIDE — Giỏ hàng (Mockup)</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="cart">
+  <div id="siteHeaderSlot"></div>
+
+  <main id="main-content">
+    <section class="page-head">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html" data-page-i18n="home">Trang chủ</a> / <span aria-current="page" data-page-i18n="title">Giỏ hàng</span>
+        </nav>
+        <h1 class="page-title" data-page-i18n="title">Giỏ hàng</h1>
+      </div>
+    </section>
+
+    <section class="container">
+      <div id="cartContent"></div>
+    </section>
+  </main>
+
+  <div id="siteFooterSlot"></div>
+  <script src="data.js"></script>
+  <script src="shared.js"></script>
+  <script>
+    (function () {
+      const S = window.STRIDE;
+      let appliedCoupon = '';
+      const DICT = {
+        vi: { home: 'Trang chủ', title: 'Giỏ hàng', empty: 'Giỏ hàng của bạn đang trống.', emptySub: 'Khám phá ngay các mẫu giày bóng rổ, chạy bộ và sneaker mới nhất.', explore: 'Khám phá sản phẩm', summary: 'Tóm tắt đơn hàng', subtotal: 'Tạm tính', shipping: 'Phí vận chuyển', free: 'Miễn phí', discount: 'Giảm giá (STRIDE10)', total: 'Tổng cộng', couponLabel: 'Mã giảm giá (thử: STRIDE10)', apply: 'Áp dụng', couponOk: 'Đã áp dụng mã giảm 10% (STRIDE10).', couponErr: 'Mã không hợp lệ. Thử nhập STRIDE10.', checkout: 'Tiến hành thanh toán', remove: 'Xoá', color: 'Màu', size: 'Size' },
+        en: { home: 'Home', title: 'Shopping Bag', empty: 'Your bag is currently empty.', emptySub: 'Browse our latest basketball, running, and minimalist sneaker styles.', explore: 'Explore products', summary: 'Order Summary', subtotal: 'Subtotal', shipping: 'Shipping', free: 'Free', discount: 'Discount (STRIDE10)', total: 'Total', couponLabel: 'Promo code (try: STRIDE10)', apply: 'Apply', couponOk: '10% discount applied (STRIDE10).', couponErr: 'Invalid code. Try STRIDE10.', checkout: 'Proceed to checkout', remove: 'Remove', color: 'Color', size: 'Size' }
+      };
+      const tr = (k) => S.t(k, DICT);
+
+      function render() {
+        S.applyLocalDict(DICT);
+        const cart = S.getCart();
+        const root = document.getElementById('cartContent');
+
+        if (!cart.length) {
+          root.innerHTML = `
+            <div style="padding-block: var(--space-8);">
+              <div class="empty-state">
+                <h2 class="section__title">${tr('empty')}</h2>
+                <p>${tr('emptySub')}</p>
+                <a href="shop.html" class="btn btn--primary">${tr('explore')}</a>
+              </div>
+            </div>`;
+          return;
+        }
+
+        const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+        const shipping = subtotal >= 1500000 ? 0 : 30000;
+        const discount = appliedCoupon === 'STRIDE10' ? Math.round(subtotal * 0.1) : 0;
+        const total = subtotal + shipping - discount;
+
+        root.innerHTML = `
+          <div class="two-col-layout">
+            <div>
+              ${cart.map((item, idx) => `
+                <article class="cart-item">
+                  <img class="cart-item__img" src="${item.img}" alt="${item.name}" width="120" height="120">
+                  <div class="cart-item__meta">
+                    <h2 style="font-size:1rem;font-weight:600;"><a href="product.html?slug=${encodeURIComponent(item.slug || '')}">${item.name}</a></h2>
+                    <p class="product-card__category">${tr('color')}: ${S.colorName(item.color)} · ${tr('size')}: EU ${item.size}</p>
+                    <div class="cart-item__actions">
+                      <div class="qty-control">
+                        <button type="button" class="qty-control__btn" data-dec="${idx}" aria-label="Giảm">−</button>
+                        <span class="qty-control__val">${item.qty}</span>
+                        <button type="button" class="qty-control__btn" data-inc="${idx}" aria-label="Tăng">+</button>
+                      </div>
+                      <button type="button" class="btn btn--ghost btn--sm" data-remove="${idx}">${tr('remove')}</button>
+                    </div>
+                  </div>
+                  <div class="cart-item__price">${S.formatPrice(item.price * item.qty)}</div>
+                </article>
+              `).join('')}
+            </div>
+
+            <aside class="summary-card summary-card--sticky">
+              <h2 class="section__title">${tr('summary')}</h2>
+              <form id="couponForm" class="form-field" novalidate>
+                <label for="couponInput">${tr('couponLabel')}</label>
+                <div style="display:flex;gap:8px;">
+                  <input id="couponInput" type="text" class="form-input" value="${appliedCoupon}" placeholder="STRIDE10">
+                  <button type="submit" class="btn btn--secondary">${tr('apply')}</button>
+                </div>
+                <p id="couponFeedback" class="form-feedback" role="alert"></p>
+              </form>
+              <div class="summary-row"><span>${tr('subtotal')}</span><span>${S.formatPrice(subtotal)}</span></div>
+              <div class="summary-row"><span>${tr('shipping')}</span><span>${shipping === 0 ? tr('free') : S.formatPrice(shipping)}</span></div>
+              ${discount > 0 ? `<div class="summary-row" style="color:var(--color-status-success);"><span>${tr('discount')}</span><span>−${S.formatPrice(discount)}</span></div>` : ''}
+              <div class="summary-row summary-row--total"><span>${tr('total')}</span><span>${S.formatPrice(total)}</span></div>
+              <a href="checkout.html${appliedCoupon ? `?coupon=${appliedCoupon}` : ''}" class="btn btn--primary" style="width:100%;">${tr('checkout')}</a>
+            </aside>
+          </div>`;
+
+        root.querySelectorAll('[data-dec]').forEach((b) => b.addEventListener('click', () => {
+          const i = Number(b.getAttribute('data-dec'));
+          const c = S.getCart();
+          c[i].qty = Math.max(1, c[i].qty - 1);
+          S.saveCart(c); render();
+        }));
+        root.querySelectorAll('[data-inc]').forEach((b) => b.addEventListener('click', () => {
+          const i = Number(b.getAttribute('data-inc'));
+          const c = S.getCart();
+          c[i].qty += 1;
+          S.saveCart(c); render();
+        }));
+        root.querySelectorAll('[data-remove]').forEach((b) => b.addEventListener('click', () => {
+          const i = Number(b.getAttribute('data-remove'));
+          const c = S.getCart();
+          c.splice(i, 1);
+          S.saveCart(c); render();
+        }));
+        document.getElementById('couponForm')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const val = document.getElementById('couponInput').value.trim().toUpperCase();
+          const fb = document.getElementById('couponFeedback');
+          if (val === 'STRIDE10') {
+            appliedCoupon = val;
+            render();
+            const f2 = document.getElementById('couponFeedback');
+            if (f2) { f2.textContent = tr('couponOk'); f2.className = 'form-feedback form-feedback--success'; }
+          } else {
+            appliedCoupon = '';
+            fb.textContent = tr('couponErr');
+            fb.className = 'form-feedback form-feedback--error';
+          }
+        });
+      }
+
+      document.addEventListener('stride:langchange', render);
+      render();
+    })();
+  </script>
+</body>
+</html>

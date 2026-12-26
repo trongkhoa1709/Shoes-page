@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STRIDE — Tin tức &amp; Cẩm nang</title>
+  <meta name="description" content="Tin tức, ra mắt bộ sưu tập mới và hướng dẫn chọn size, chăm sóc giày thể thao.">
+  <meta property="og:title" content="STRIDE – Sports Shoes Store">
+  <meta property="og:description" content="Tin tức, ra mắt bộ sưu tập mới và hướng dẫn chọn size, chăm sóc giày thể thao.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ditikay.cv/news.html">
+  <meta property="og:image" content="https://ditikay.cv/assets/images/hero-stride.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="news">
+  <div id="siteHeaderSlot"></div>
+
+  <main id="main-content">
+    <section class="page-head">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html" data-page-i18n="home">Trang chủ</a> / <span aria-current="page" data-page-i18n="title">Tin tức &amp; Cẩm nang</span>
+        </nav>
+        <h1 class="page-title" data-page-i18n="title">Tin tức &amp; Cẩm nang</h1>
+        <p class="page-lead" data-page-i18n="lead">Cập nhật ra mắt bộ sưu tập mới, mẹo chọn size và chăm sóc giày. [NỘI DUNG TẠM]</p>
+        <div id="newsFilterStrip" class="pill-strip" style="padding-bottom:0;"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div id="featuredNews"></div>
+        <div id="newsGrid" class="news-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooterSlot"></div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/shared.js"></script>
+  <script>
+    (function () {
+      const S = window.STRIDE;
+      const D = window.STRIDE_DATA;
+      let cat = '';
+      const DICT = {
+        vi: { home: 'Trang chủ', title: 'Tin tức & Cẩm nang', lead: 'Cập nhật ra mắt bộ sưu tập mới, mẹo chọn size và chăm sóc giày. [NỘI DUNG TẠM]', all: 'Tất cả', guide: 'Hướng dẫn chọn giày', care: 'Chăm sóc giày', launch: 'Ra mắt mới', readMore: 'Đọc bài viết' },
+        en: { home: 'Home', title: 'News & Guides', lead: 'Collection drops, sizing tips, and shoe care guides. [PLACEHOLDER]', all: 'All', guide: 'Guides', care: 'Care', launch: 'New Launches', readMore: 'Read article' }
+      };
+      const tr = (k) => S.t(k, DICT);
+
+      function render() {
+        S.applyLocalDict(DICT);
+        const lang = S.getLang();
+        document.getElementById('newsFilterStrip').innerHTML = [
+          ['', tr('all')], ['launch', tr('launch')], ['guide', tr('guide')], ['care', tr('care')]
+        ].map(([k, l]) => `<button type="button" class="pill-link ${cat === k ? 'is-active' : ''}" data-ncat="${k}" aria-current="${cat === k}">${l}</button>`).join('');
+
+        const list = cat ? D.NEWS.filter((n) => n.category === cat) : D.NEWS;
+        const [first, ...rest] = list;
+        document.getElementById('featuredNews').innerHTML = first ? `
+          <article class="featured-news">
+            <div class="featured-news__media"><img src="${first.img}" alt="${lang === 'en' ? first.titleEn : first.titleVi}" width="800" height="500"></div>
+            <div class="featured-news__body">
+              <span class="badge badge--new" style="align-self:flex-start;">${lang === 'en' ? first.categoryEn : first.categoryVi}</span>
+              <time class="news-card__date">${first.date}</time>
+              <h2 class="section__title">${lang === 'en' ? first.titleEn : first.titleVi}</h2>
+              <p class="news-card__excerpt">${lang === 'en' ? first.excerptEn : first.excerptVi}</p>
+              <a href="news-detail.html?slug=${encodeURIComponent(first.slug)}" class="btn btn--primary btn--sm" style="align-self:flex-start;">${tr('readMore')}</a>
+            </div>
+          </article>` : '';
+
+        document.getElementById('newsGrid').innerHTML = rest.map((n) => `
+          <article class="news-card">
+            <div class="news-card__media"><img class="news-card__img" src="${n.img}" alt="${lang === 'en' ? n.titleEn : n.titleVi}" width="640" height="400" loading="lazy"></div>
+            <time class="news-card__date">${n.date} · ${lang === 'en' ? n.categoryEn : n.categoryVi}</time>
+            <h3 class="news-card__title">${lang === 'en' ? n.titleEn : n.titleVi}</h3>
+            <p class="news-card__excerpt">${lang === 'en' ? n.excerptEn : n.excerptVi}</p>
+            <a href="news-detail.html?slug=${encodeURIComponent(n.slug)}" class="news-card__link">${tr('readMore')}</a>
+          </article>`).join('');
+      }
+
+      document.getElementById('newsFilterStrip').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-ncat]');
+        if (b) { cat = b.getAttribute('data-ncat'); render(); }
+      });
+      document.addEventListener('stride:langchange', render);
+      render();
+    })();
+  </script>
+</body>
+</html>

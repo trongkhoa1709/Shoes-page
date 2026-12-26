@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STRIDE — Trang quản trị Admin</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body data-page="admin" data-base="../">
+  <div id="siteHeaderSlot"></div>
+
+  <main id="main-content" class="admin-shell">
+    <aside class="admin-sidebar" aria-label="Menu quản trị">
+      <div>
+        <strong style="font-size:1.125rem;letter-spacing:0.06em;">STRIDE ADMIN</strong>
+        <p style="font-size:12px;color:var(--color-text-inverse-muted);">Mockup Demo · localStorage</p>
+      </div>
+      <nav class="admin-nav" role="tablist">
+        <button type="button" class="admin-nav__btn" role="tab" data-panel="overview" aria-selected="true">Tổng quan</button>
+        <button type="button" class="admin-nav__btn" role="tab" data-panel="products" aria-selected="false">Sản phẩm</button>
+        <button type="button" class="admin-nav__btn" role="tab" data-panel="inventory" aria-selected="false">Tồn kho theo size</button>
+        <button type="button" class="admin-nav__btn" role="tab" data-panel="orders" aria-selected="false">Đơn hàng</button>
+      </nav>
+    </aside>
+
+    <section class="admin-main" id="adminMain"></section>
+  </main>
+
+  <div id="siteFooterSlot"></div>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/shared.js"></script>
+  <script>
+    (function () {
+      const S = window.STRIDE;
+      let panel = 'overview';
+
+      function render() {
+        const products = S.getProducts();
+        const orders = S.getOrders();
+        const revenue = orders.reduce((s, o) => s + (o.status === 'cancelled' ? 0 : Number(o.total || 0)), 0);
+        const pendingCount = orders.filter((o) => o.status === 'pending' || o.status === 'preparing').length;
+        const lowSizes = products.reduce((cnt, p) => cnt + Object.values(p.stock || {}).filter((v) => v > 0 && v < 5).length, 0);
+
+        document.querySelectorAll('.admin-nav__btn').forEach((b) => {
+          b.setAttribute('aria-selected', b.getAttribute('data-panel') === panel);
+        });
+
+        const root = document.getElementById('adminMain');
+
+        if (panel === 'overview') {
+          root.innerHTML = `
+            <h1 class="page-title">Tổng quan cửa hàng [DEMO]</h1>
+            <div class="kpi-grid">
+              <div class="kpi-card"><span class="kpi-card__label">Doanh thu (demo)</span><span class="kpi-card__val">${S.formatPrice(revenue)}</span></div>
+              <div class="kpi-card"><span class="kpi-card__label">Đơn chờ xử lý</span><span class="kpi-card__val">${pendingCount}</span></div>
+              <div class="kpi-card"><span class="kpi-card__label">Tổng sản phẩm</span><span class="kpi-card__val">${products.length}</span></div>
+              <div class="kpi-card"><span class="kpi-card__label">Size sắp hết (&lt; 5)</span><span class="kpi-card__val low-stock">${lowSizes}</span></div>
+            </div>
+            <div class="panel-card">
+              <h2 class="section__title">Đơn hàng mới nhất</h2>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Mã đơn</th><th>Khách hàng</th><th>Ngày</th><th>Thanh toán</th><th>Tổng</th><th>Trạng thái</th></tr></thead>
+                  <tbody>
+                    ${orders.slice(0, 6).map((o) => `
+                      <tr>
+                        <td><strong>${o.code}</strong></td>
+                        <td>${o.customer}</td>
+                        <td>${o.date}</td>
+                        <td>${o.payment}</td>
+                        <td>${S.formatPrice(o.total)}</td>
+                        <td><span class="status-pill status-pill--${o.status}">${S.statusLabel(o.status)}</span></td>
+                      </tr>`).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>`;
+        } else if (panel === 'products') {
+          root.innerHTML = `
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+              <h1 class="page-title">Quản lý sản phẩm</h1>
+            </div>
+            <form id="addProductForm" class="panel-card">
+              <h2 style="font-size:1rem;font-weight:600;">+ Thêm nhanh sản phẩm (demo)</h2>
+              <div class="form-grid-2">
+                <div class="form-field"><label for="apName">Tên giày</label><input id="apName" class="form-input" required placeholder="STRIDE Nova 02"></div>
+                <div class="form-field"><label for="apPrice">Giá bán (VNĐ)</label><input id="apPrice" type="number" class="form-input" required min="100000" value="2190000"></div>
+                <div class="form-field"><label for="apCat">Danh mục</label><select id="apCat" class="form-input"><option value="basketball">Bóng rổ</option><option value="running">Chạy bộ</option><option value="sneaker">Sneaker</option><option value="fashion">Thời trang</option></select></div>
+                <div class="form-field"><label for="apGen">Giới tính</label><select id="apGen" class="form-input"><option value="men">Nam</option><option value="women">Nữ</option><option value="kids">Trẻ em</option><option value="unisex">Unisex</option></select></div>
+              </div>
+              <button type="submit" class="btn btn--primary btn--sm" style="align-self:flex-start;">Thêm sản phẩm</button>
+            </form>
+            <div class="panel-card">
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Tên sản phẩm</th><th>Danh mục</th><th>Giới tính</th><th>Giá</th><th>Nhãn</th><th>Thao tác</th></tr></thead>
+                  <tbody>
+                    ${products.map((p) => `
+                      <tr>
+                        <td><strong>${p.name}</strong></td>
+                        <td>${S.categoryLabel(p.category)}</td>
+                        <td>${S.genderLabel(p.gender)}</td>
+                        <td>${S.formatPrice(p.price)}</td>
+                        <td>${(p.badges || []).join(', ')}</td>
+                        <td><button type="button" class="btn btn--ghost btn--sm" data-del-prod="${p.id}">Xoá</button></td>
+                      </tr>`).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>`;
+
+          document.getElementById('addProductForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('apName').value.trim();
+            const price = Number(document.getElementById('apPrice').value || 0);
+            const category = document.getElementById('apCat').value;
+            const gender = document.getElementById('apGen').value;
+            if (!name || !price) return;
+            const list = [...S.getProducts()];
+            list.unshift({
+              id: `custom-${Date.now()}`,
+              slug: name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+              name,
+              category,
+              gender,
+              collection: 'court',
+              price,
+              comparePrice: null,
+              badges: ['new'],
+              rating: 5.0,
+              reviewsCount: 0,
+              releasedAt: new Date().toISOString().slice(0, 10),
+              soldCount: 0,
+              img: 'assets/images/shoe-basketball.jpg',
+              gallery: ['assets/images/shoe-basketball.jpg'],
+              altVi: name,
+              altEn: name,
+              colors: ['black', 'white'],
+              sizes: [39, 40, 41, 42, 43],
+              stock: { 39: 5, 40: 8, 41: 6, 42: 10, 43: 4 },
+              descVi: 'Sản phẩm thêm mới từ Admin demo. [NỘI DUNG TẠM]',
+              descEn: 'Item added from demo Admin panel. [PLACEHOLDER]',
+              specsVi: ['Dữ liệu demo'],
+              specsEn: ['Demo item']
+            });
+            S.saveProducts(list);
+            S.showToast(`Đã thêm: ${name}`);
+            render();
+          });
+
+          root.querySelectorAll('[data-del-prod]').forEach((b) => b.addEventListener('click', () => {
+            const id = b.getAttribute('data-del-prod');
+            S.saveProducts(S.getProducts().filter((p) => p.id !== id));
+            S.showToast('Đã xoá sản phẩm (demo).');
+            render();
+          }));
+        } else if (panel === 'inventory') {
+          root.innerHTML = `
+            <h1 class="page-title">Tồn kho theo size</h1>
+            <div class="panel-card">
+              <p class="product-card__category">Màu cam = sắp hết (&lt; 5 đôi) · Màu đỏ = hết hàng (0 đôi).</p>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Sản phẩm</th><th>Size</th><th>Tồn kho</th><th>Cập nhật</th></tr></thead>
+                  <tbody>
+                    ${products.slice(0, 6).flatMap((p) =>
+                      Object.entries(p.stock || {}).slice(0, 4).map(([sz, qty]) => `
+                        <tr>
+                          <td>${p.name}</td>
+                          <td>EU ${sz}</td>
+                          <td class="${qty === 0 ? 'oos-stock' : qty < 5 ? 'low-stock' : ''}">${qty}</td>
+                          <td>
+                            <button type="button" class="btn btn--secondary btn--sm" data-inv-p="${p.id}" data-inv-s="${sz}" data-inv-d="-1">−1</button>
+                            <button type="button" class="btn btn--secondary btn--sm" data-inv-p="${p.id}" data-inv-s="${sz}" data-inv-d="5">+5</button>
+                          </td>
+                        </tr>`)
+                    ).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>`;
+          root.querySelectorAll('[data-inv-p]').forEach((b) => b.addEventListener('click', () => {
+            const pid = b.getAttribute('data-inv-p');
+            const sz = b.getAttribute('data-inv-s');
+            const delta = Number(b.getAttribute('data-inv-d'));
+            const list = S.getProducts().map((p) => {
+              if (p.id !== pid) return p;
+              const nextStock = { ...(p.stock || {}) };
+              nextStock[sz] = Math.max(0, Number(nextStock[sz] || 0) + delta);
+              return { ...p, stock: nextStock };
+            });
+            S.saveProducts(list);
+            render();
+          }));
+        } else {
+          root.innerHTML = `
+            <h1 class="page-title">Quản lý đơn hàng</h1>
+            <div class="panel-card">
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Mã đơn</th><th>Khách</th><th>Thanh toán</th><th>Tổng</th><th>Trạng thái</th></tr></thead>
+                  <tbody>
+                    ${orders.map((o) => `
+                      <tr>
+                        <td><strong>${o.code}</strong></td>
+                        <td>${o.customer}</td>
+                        <td>${o.payment}</td>
+                        <td>${S.formatPrice(o.total)}</td>
+                        <td>
+                          <select class="sort-select" data-order-status="${o.code}" aria-label="Đổi trạng thái ${o.code}">
+                            ${['pending', 'preparing', 'shipping', 'delivered', 'cancelled'].map((st) =>
+                              `<option value="${st}" ${o.status === st ? 'selected' : ''}>${S.statusLabel(st)}</option>`
+                            ).join('')}
+                          </select>
+                        </td>
+                      </tr>`).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>`;
+          root.querySelectorAll('[data-order-status]').forEach((sel) => sel.addEventListener('change', () => {
+            const code = sel.getAttribute('data-order-status');
+            const list = S.getOrders().map((o) => o.code === code ? { ...o, status: sel.value } : o);
+            S.saveOrders(list);
+            S.showToast(`Đã cập nhật trạng thái đơn ${code}`);
+          }));
+        }
+      }
+
+      document.querySelectorAll('.admin-nav__btn').forEach((b) => b.addEventListener('click', () => {
+        panel = b.getAttribute('data-panel');
+        render();
+      }));
+      document.addEventListener('stride:langchange', render);
+      render();
+    })();
+  </script>
+</body>
+</html>

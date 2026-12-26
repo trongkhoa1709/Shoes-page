@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /mockup/
+Disallow: /cart.html
+Disallow: /checkout.html
+Disallow: /auth.html
+Disallow: /orders.html
+
+Sitemap: https://ditikay.cv/sitemap.xml
